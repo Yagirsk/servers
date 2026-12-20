@@ -1,0 +1,3 @@
+# BCC ставится из системных пакетов: sudo apt install python3-bpfcc
+# (pip-пакет bcc не содержит готовых биндингов под ваше ядро)
+prometheus_client>=0.16
