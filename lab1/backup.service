@@ -1,0 +1,20 @@
+# /etc/systemd/system/backup.service
+# Разовый запуск: systemctl start backup.service
+# Логи: journalctl -u backup.service
+
+[Unit]
+Description=Backup directory and upload to first FTP server in the network
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Подставьте свой каталог и сеть (IP/префикс или IP + маска через пробел):
+ExecStart=/opt/backup/backup.sh /srv/data 192.168.1.0/24
+# Необязательные переменные (можно вынести в EnvironmentFile с правами 600):
+#Environment=FTP_USER=backup
+#Environment=FTP_PASS=secret
+#Environment=FTP_DIR=backups
+
+[Install]
+WantedBy=multi-user.target

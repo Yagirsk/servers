@@ -1,0 +1,14 @@
+# /etc/systemd/system/backup.timer
+# Включить: systemctl enable --now backup.timer
+# Список таймеров: systemctl list-timers backup.timer
+
+[Unit]
+Description=Run backup every 30 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

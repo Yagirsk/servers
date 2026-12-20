@@ -1,0 +1,6 @@
+# Вариант 1: crontab -e (пользовательский crontab)
+# Запуск каждые 30 минут, вывод в лог:
+*/30 * * * * /opt/backup/backup.sh /srv/data 192.168.1.0/24 >> /var/log/backup.log 2>&1
+
+# Вариант 2: /etc/cron.d/backup (системный, с полем пользователя):
+# */30 * * * * root /opt/backup/backup.sh /srv/data 192.168.1.0 255.255.255.0 >> /var/log/backup.log 2>&1
